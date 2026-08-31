@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 :root {
+  --background: #f8fafc;
+  --foreground: #0b0f12;
+}
+
+.dark {
   --background: #0b0f12;
   --foreground: #f8fafc;
 }
@@ -24,7 +29,7 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f12;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
@@ -59,3 +64,253 @@ body {
 .img-zoom-container:hover img {
   transform: scale(1.08);
 }
+
+/* --- Light/Dark Theme System --- */
+
+/* Base transitions for background, text and border colors */
+body,
+section,
+header,
+footer,
+.glass-panel,
+.glass-navbar,
+input,
+select,
+textarea,
+button {
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, fill 0.5s ease !important;
+}
+
+/* Light Theme overrides for sections and cards (Default) */
+html:not(.dark) .bg-dark-bg {
+  background-color: #f8fafc !important;
+}
+
+html:not(.dark) .bg-dark-card {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .bg-dark-card\/30,
+html:not(.dark) .bg-dark-card\/25 {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+html:not(.dark) .glass-panel {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) .glass-navbar {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+html:not(.dark) header.bg-dark-bg\/85 {
+  background-color: rgba(248, 250, 252, 0.85) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Light Theme overrides for text colors (excluding Hero #home and any always-light containers) */
+html:not(.dark) :not(#home):not(.always-light) .text-white {
+  color: #0b0f12 !important;
+}
+
+/* Force Hero section (#home) text to remain pure white in Light Theme */
+html:not(.dark) #home.relative:not(.always-light) .text-white,
+html:not(.dark) #home.relative:not(.always-light) h1,
+html:not(.dark) #home.relative:not(.always-light) h1 span,
+html:not(.dark) #home.relative:not(.always-light) p,
+html:not(.dark) #home.relative:not(.always-light) a.border-white\/40,
+html:not(.dark) #home.relative:not(.always-light) a.border-white\/40 *,
+html:not(.dark) #home.relative:not(.always-light) .text-white\/80 {
+  color: #ffffff !important;
+}
+
+html:not(.dark) #home.relative:not(.always-light) a.border-white\/40 {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+html:not(.dark) #home.relative:not(.always-light) a.border-white\/40:hover {
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Light Theme overrides for borders */
+html:not(.dark) :not(#home):not(.always-light) .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Light Theme overrides for semi-transparent backgrounds */
+html:not(.dark) :not(#home):not(.always-light) .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) .bg-black\/20 {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Scrollbar overrides for Light Theme */
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+/* Footer specific overrides */
+html:not(.dark) footer.bg-black {
+  background-color: #f1f5f9 !important;
+  border-top-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html:not(.dark) footer .text-white {
+  color: #0b0f12 !important;
+}
+
+html:not(.dark) footer .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) footer .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+html:not(.dark) footer .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+html:not(.dark) footer input.bg-white\/5 {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #0b0f12 !important;
+}
+
+html:not(.dark) footer input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Contact Form input/select/textarea overrides */
+html:not(.dark) :not(#home):not(.always-light) input,
+html:not(.dark) :not(#home):not(.always-light) select,
+html:not(.dark) :not(#home):not(.always-light) textarea {
+  color: #0b0f12 !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) input::placeholder,
+html:not(.dark) :not(#home):not(.always-light) textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) select option {
+  background-color: #ffffff;
+  color: #0b0f12;
+}
+
+/* Mobile drawer menu background override */
+html:not(.dark) .fixed.inset-0.z-40.bg-dark-bg\/98 {
+  background-color: rgba(248, 250, 252, 0.98) !important;
+}
+
+/* Light Theme - Header (Transparent vs Sticky) */
+
+/* 1. Transparent Navbar (Light Theme) */
+html:not(.dark) :not(#home):not(.always-light) header.bg-transparent .text-white,
+html:not(.dark) header.bg-transparent .text-white {
+  color: #ffffff !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) header.bg-transparent button,
+html:not(.dark) header.bg-transparent button {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) header.bg-transparent button:hover,
+html:not(.dark) header.bg-transparent button:hover {
+  color: #d4af37 !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+html:not(.dark) :not(#home) header.bg-transparent nav a,
+html:not(.dark) :not(#home) header.bg-transparent nav a.text-slate-300,
+html:not(.dark) header.bg-transparent nav a,
+html:not(.dark) header.bg-transparent nav a.text-slate-300 {
+  color: #ffffff !important;
+}
+
+html:not(.dark) :not(#home) header.bg-transparent nav a:hover,
+html:not(.dark) :not(#home) header.bg-transparent nav a.text-slate-300:hover,
+html:not(.dark) header.bg-transparent nav a:hover,
+html:not(.dark) header.bg-transparent nav a.text-slate-300:hover {
+  color: #d4af37 !important;
+}
+
+/* 2. Sticky / Scrolled Navbar (Light Theme) */
+html:not(.dark) :not(#home):not(.always-light) header:not(.bg-transparent) .text-white,
+html:not(.dark) header:not(.bg-transparent) .text-white {
+  color: #000000 !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) header:not(.bg-transparent) button,
+html:not(.dark) header:not(.bg-transparent) button {
+  color: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark) :not(#home):not(.always-light) header:not(.bg-transparent) button:hover,
+html:not(.dark) header:not(.bg-transparent) button:hover {
+  color: #d4af37 !important;
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html:not(.dark) :not(#home) header:not(.bg-transparent) nav a,
+html:not(.dark) :not(#home) header:not(.bg-transparent) nav a.text-slate-300,
+html:not(.dark) header:not(.bg-transparent) nav a,
+html:not(.dark) header:not(.bg-transparent) nav a.text-slate-300 {
+  color: #000000 !important;
+}
+
+html:not(.dark) :not(#home) header:not(.bg-transparent) nav a:hover,
+html:not(.dark) :not(#home) header:not(.bg-transparent) nav a.text-slate-300:hover,
+html:not(.dark) header:not(.bg-transparent) nav a:hover,
+html:not(.dark) header:not(.bg-transparent) nav a.text-slate-300:hover {
+  color: #d4af37 !important;
+}
+
+

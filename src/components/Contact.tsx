@@ -47,7 +47,7 @@ export default function Contact() {
       setErrorMessage("");
 
       try {
-        const response = await fetch("https://formsubmit.co/ajax/mbilal.khan6957@gmail.com", {
+        const response = await fetch("https://formsubmit.co/ajax/M.bilalkhan6956@gmail.com", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -154,7 +154,7 @@ export default function Contact() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    action="https://formsubmit.co/mbilal.khan6957@gmail.com"
+                    action="https://formsubmit.co/M.bilalkhan6956@gmail.com"
                     method="POST"
                     onSubmit={handleSubmit}
                     className="space-y-6"

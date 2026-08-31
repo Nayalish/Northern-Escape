@@ -82,7 +82,7 @@ export default function Hero() {
           transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
           className="font-serif text-[2.25rem] sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-4 sm:mb-6 leading-tight sm:leading-[1.1]"
         >
-          Northern <span className="text-stroke font-light">Escape</span>
+          Northern <span className="font-light text-white">Escape</span>
         </motion.h1>
 
         {/* Description */}
@@ -90,7 +90,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 0.6 }}
-          className="text-sm sm:text-base md:text-xl text-slate-300 max-w-2xl font-light tracking-wide leading-relaxed mb-8 sm:mb-10"
+          className="text-sm sm:text-base md:text-xl text-white max-w-2xl font-light tracking-wide leading-relaxed mb-8 sm:mb-10 opacity-90"
         >
           Discover Pakistan&apos;s legendary peaks, emerald valleys, and luxury alpine retreats. Curated premium expeditions crafted for the sophisticated explorer.
         </motion.p>
@@ -111,9 +111,9 @@ export default function Hero() {
           </a>
           <a
             href="#about"
-            className="inline-flex items-center justify-center px-8 py-4 w-full sm:w-auto rounded-full text-xs font-semibold uppercase tracking-wider text-white border border-white/20 hover:border-primary hover:text-primary backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center px-8 py-4 w-full sm:w-auto rounded-full text-xs font-semibold uppercase tracking-wider text-white border border-white/40 hover:border-white hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
           >
-            <Play className="w-4.5 h-4.5 mr-2 text-primary" />
+            <Play className="w-4.5 h-4.5 mr-2 text-white" />
             Watch Film
           </a>
         </motion.div>
@@ -129,8 +129,8 @@ export default function Hero() {
           document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" });
         }}
       >
-        <span className="text-[10px] uppercase tracking-[0.25em] text-slate-400 mb-2">Scroll Down</span>
-        <ChevronDown className="w-5 h-5 text-primary animate-bounce" />
+        <span className="text-[10px] uppercase tracking-[0.25em] text-white/80 mb-2">Scroll Down</span>
+        <ChevronDown className="w-5 h-5 text-white animate-bounce" />
       </motion.div>
     </section>
   );
